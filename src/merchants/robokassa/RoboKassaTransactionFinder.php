@@ -14,6 +14,9 @@ class RoboKassaTransactionFinder implements TransactionFinderInterface
 
     public function getSuccessResponseText(ServerRequestInterface $request): ?string
     {
-        return 'OK' . $request->getParsedBody()['InvId']; // https://docs.robokassa.ru/#1250
+        /** @var array{InvId: string} $body */
+        $body = $request->getParsedBody();
+
+        return 'OK' . $body['InvId']; // https://docs.robokassa.ru/#1250
     }
 }

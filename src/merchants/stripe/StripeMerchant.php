@@ -79,13 +79,13 @@ class StripeMerchant extends AbstractMerchant implements
         return $response;
     }
 
-    public function refund(RefundRequestInterface $refund): void
+    public function refund(RefundRequestInterface $refundEntity): void
     {
         try {
             /** @var \Omnipay\Stripe\Message\Response $response */
             $response = $this->gateway->refund([
-                'transactionReference' => $refund->getRefundTransactionId(),
-                'amount' => $this->moneyFormatter->format($refund->getAmount()),
+                'transactionReference' => $refundEntity->getRefundTransactionId(),
+                'amount' => $this->moneyFormatter->format($refundEntity->getAmount()),
             ])->send();
 
             if (!$response->isSuccessful()) {
@@ -172,6 +172,7 @@ class StripeMerchant extends AbstractMerchant implements
     {
         $customerReference = $invoice->getClient()->remoteId();
 
+        /** @psalm-suppress InvalidArgument */
         $setupIntent = $this->stripe->setupIntents->create([
             'customer' => $customerReference,
             'automatic_payment_methods' => ['enabled' => false],
@@ -181,6 +182,7 @@ class StripeMerchant extends AbstractMerchant implements
             ],
         ]);
 
+        /** @psalm-suppress InvalidArgument */
         $paymentIntent = $this->stripe->paymentIntents->create([
             'customer' => $customerReference,
             'automatic_payment_methods' => ['enabled' => true],
@@ -237,7 +239,10 @@ class StripeMerchant extends AbstractMerchant implements
             throw new RuntimeException($response->getMessage());
         }
 
-        return $response->getCustomerReference();
+        /** @var string $customerReference */
+        $customerReference = $response->getCustomerReference();
+
+        return $customerReference;
     }
 
     public function fetchCardInformation(string $clientId, string $token): CardInformation

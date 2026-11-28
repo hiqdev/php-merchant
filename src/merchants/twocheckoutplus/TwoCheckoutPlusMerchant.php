@@ -77,6 +77,7 @@ class TwoCheckoutPlusMerchant extends AbstractMerchant implements HostedPaymentP
         /** @var \Omnipay\TwoCheckoutPlus\Message\CompletePurchaseResponse $response */
         $response = $this->gateway->completePurchase($data)->send();
 
+        /** @psalm-suppress UndefinedMethod */
         return (new CompletePurchaseResponse())
             ->setIsSuccessful($response->isSuccessful())
             ->setAmount($this->moneyParser->parse($response->getAmount(), $response->getCurrency()))

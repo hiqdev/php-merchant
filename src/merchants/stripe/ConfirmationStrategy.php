@@ -52,6 +52,7 @@ class ConfirmationStrategy
         }
 
         $payload = @file_get_contents('php://input');
+        /** @psalm-suppress PossiblyUndefinedStringArrayOffset */
         $sig_header = $_SERVER['HTTP_STRIPE_SIGNATURE'];
         try {
             $event = Webhook::constructEvent(

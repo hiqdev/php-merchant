@@ -1,0 +1,9 @@
+<?php
+
+namespace hiqdev\Site\Merchant\Service\Exception;
+
+use hiqdev\php\merchant\exceptions\MerchantException;
+
+class MeaningfulForUserMerchantException extends MerchantException
+{
+}

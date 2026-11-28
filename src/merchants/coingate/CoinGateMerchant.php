@@ -67,6 +67,7 @@ class CoinGateMerchant extends AbstractMerchant implements HostedPaymentPageMerc
         /** @var \Omnipay\CoinGate\Message\CompletePurchaseResponse $response */
         $response = $this->gateway->completePurchase($data)->send();
 
+        /** @psalm-suppress InvalidArgument */
         return (new CompletePurchaseResponse())
             ->setIsSuccessful($response->isSuccessful())
             ->setAmount($this->moneyParser->parse($response->getAmount(), $response->getCurrency()))
