@@ -30,21 +30,10 @@
         <UnusedClass errorLevel="suppress" />
         <PossiblyUnusedMethod errorLevel="suppress" />
         <PossiblyUnusedProperty errorLevel="suppress" />
-        <UndefinedClass>
-            <errorLevel type="suppress">
-                <referencedClass name="hiqdev\Site\Merchant\Service\Exception\MeaningfulForUserMerchantException" />
-            </errorLevel>
-        </UndefinedClass>
         <UndefinedDocblockClass>
             <errorLevel type="suppress">
-                <referencedClass name="hiqdev\Site\Merchant\Service\Exception\MeaningfulForUserMerchantException" />
                 <referencedClass name="Omnipay\CoinGate\*" />
             </errorLevel>
         </UndefinedDocblockClass>
-        <InvalidThrow>
-            <errorLevel type="suppress">
-                <referencedClass name="hiqdev\Site\Merchant\Service\Exception\MeaningfulForUserMerchantException" />
-            </errorLevel>
-        </InvalidThrow>
     </issueHandlers>
 </psalm>
