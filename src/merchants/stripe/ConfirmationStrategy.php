@@ -4,9 +4,9 @@ namespace hiqdev\php\merchant\merchants\stripe;
 
 use DateTime;
 use hiqdev\php\merchant\exceptions\InsufficientFundsException;
+use hiqdev\php\merchant\exceptions\MeaningfulForUserMerchantException;
 use hiqdev\php\merchant\exceptions\MerchantException;
 use hiqdev\php\merchant\response\CompletePurchaseResponse;
-use hiqdev\Site\Merchant\Service\Exception\MeaningfulForUserMerchantException;
 use Money\Currency;
 use Money\Money;
 use Omnipay\Stripe\Message\PaymentIntents\Response;
@@ -52,6 +52,7 @@ class ConfirmationStrategy
         }
 
         $payload = @file_get_contents('php://input');
+        /** @psalm-suppress PossiblyUndefinedStringArrayOffset */
         $sig_header = $_SERVER['HTTP_STRIPE_SIGNATURE'];
         try {
             $event = Webhook::constructEvent(

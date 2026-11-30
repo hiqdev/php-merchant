@@ -37,10 +37,10 @@ interface InvoiceInterface
     public function getAmount(): Money;
 
     /**
-     * @param Money $sum
+     * @param Money $amount
      * @return InvoiceInterface
      */
-    public function setAmount(Money $sum);
+    public function setAmount(Money $amount);
 
     /**
      * @return string

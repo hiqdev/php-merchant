@@ -175,9 +175,9 @@ class CompletePurchaseResponse implements CompletePurchaseResponseInterface
         return $this->isSuccessful;
     }
 
-    public function setPaymentMethod(?string $value): self
+    public function setPaymentMethod(?string $method): self
     {
-        $this->paymentMethod = $value;
+        $this->paymentMethod = $method;
 
         return $this;
     }
