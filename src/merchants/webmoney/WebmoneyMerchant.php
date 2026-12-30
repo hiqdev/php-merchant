@@ -76,7 +76,7 @@ class WebmoneyMerchant extends AbstractMerchant implements HostedPaymentPageMerc
      */
     public function completePurchase($data)
     {
-        $request = $this->gateway->completePurchase($data);
+        $request = $this->gateway->completePurchase();
         if (empty($request->getData()['LMI_HASH'])) {
             throw new InvalidResponseException('Invalid signature type');
         }

@@ -75,7 +75,7 @@ class BitPayMerchant extends AbstractMerchant implements HostedPaymentPageMercha
     public function completePurchase($data)
     {
         /** @var \Omnipay\BitPay\Message\CompletePurchaseResponse $response */
-        $response = $this->gateway->completePurchase($data)->send();
+        $response = $this->gateway->completePurchase(array_intersect_key($data, ['id' => true]))->send();
 
         return (new CompletePurchaseResponse())
             ->setIsSuccessful($response->isSuccessful())

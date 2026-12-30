@@ -67,7 +67,7 @@ class EpaymentsMerchant extends AbstractMerchant implements HostedPaymentPageMer
     public function completePurchase($data)
     {
         /** @var \Omnipay\ePayments\Message\CompletePurchaseResponse $notification */
-        $notification = $this->gateway->completePurchase($data)->send();
+        $notification = $this->gateway->completePurchase()->send();
 
         $response = $this->fetchOrderDetails($notification->getOrderId());
 

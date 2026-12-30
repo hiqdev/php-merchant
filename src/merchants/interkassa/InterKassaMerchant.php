@@ -70,7 +70,7 @@ class InterKassaMerchant extends AbstractMerchant implements HostedPaymentPageMe
     public function completePurchase($data)
     {
         /** @var \Omnipay\InterKassa\Message\CompletePurchaseResponse $response */
-        $response = $this->gateway->completePurchase($data)->send();
+        $response = $this->gateway->completePurchase()->send();
 
         return (new CompletePurchaseResponse())
             ->setIsSuccessful($response->isSuccessful())
