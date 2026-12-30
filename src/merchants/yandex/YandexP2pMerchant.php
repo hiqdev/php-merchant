@@ -69,7 +69,7 @@ class YandexP2pMerchant extends AbstractMerchant implements HostedPaymentPageMer
     public function completePurchase($data)
     {
         /** @var \Omnipay\YandexMoney\Message\p2p\CompletePurchaseResponse $response */
-        $response = $this->gateway->completePurchase($data)->send();
+        $response = $this->gateway->completePurchase()->send();
 
         return (new CompletePurchaseResponse())
             ->setIsSuccessful($response->isSuccessful())

@@ -58,7 +58,7 @@ class IkajoMerchant extends AbstractMerchant implements HostedPaymentPageMerchan
     public function completePurchase($data)
     {
         /** @var \Omnipay\Ikajo\Message\CompletePurchaseResponse $response */
-        $response = $this->gateway->completePurchase($data)->send();
+        $response = $this->gateway->completePurchase()->send();
 
         return (new CompletePurchaseResponse())
             ->setIsSuccessful($response->isSuccessful())

@@ -10,12 +10,15 @@
 
 namespace hiqdev\php\merchant\tests\unit\merchants\bitpay;
 
+use hiqdev\php\merchant\factories\GatewayFactoryInterface;
 use hiqdev\php\merchant\merchants\bitpay\BitPayMerchant;
 use hiqdev\php\merchant\response\CompletePurchaseResponse;
 use hiqdev\php\merchant\response\RedirectPurchaseResponse;
 use hiqdev\php\merchant\tests\unit\merchants\AbstractMerchantTest;
 use Money\Currency;
 use Money\Money;
+use Omnipay\BitPay\Gateway;
+use Omnipay\Common\GatewayInterface;
 
 class BitPayMerchantTest extends AbstractMerchantTest
 {
@@ -77,5 +80,56 @@ class BitPayMerchantTest extends AbstractMerchantTest
         $this->assertTrue((new Money(0, new Currency('USD')))->equals($completePurchaseResponse->getFee()));
         $this->assertSame('USD', $completePurchaseResponse->getCurrency()->getCode());
         $this->assertEquals(new \DateTime('2022-03-14 08:47:58'), $completePurchaseResponse->getTime());
+    }
+
+    public function testInvoiceIsLookedUpWithSellerCredentials()
+    {
+        $gateway = new class() extends Gateway {
+            public ?array $lookup = null;
+
+            public function completePurchase(array $parameters = [])
+            {
+                $this->lookup = parent::completePurchase($parameters)->getParameters();
+
+                throw new \RuntimeException('The invoice lookup is not sent in tests');
+            }
+        };
+        $credentials = $this->getCredentials()->setTestMode(false);
+        $merchant = new BitPayMerchant(
+            $credentials,
+            $this->buildFactoryFor($gateway),
+            $this->getMoneyFormatter(),
+            $this->getMoneyParser()
+        );
+
+        try {
+            $merchant->completePurchase([
+                'id' => 'S4hVo7z6XZQ3yDUyHyUJD7',
+                'token' => 'foreign-token',
+                'testMode' => '1',
+            ]);
+        } catch (\RuntimeException $e) {
+        }
+
+        $this->assertSame('S4hVo7z6XZQ3yDUyHyUJD7', $gateway->lookup['transactionId']);
+        $this->assertSame($credentials->getKey1(), $gateway->lookup['token']);
+        $this->assertFalse($gateway->lookup['testMode']);
+    }
+
+    private function buildFactoryFor(GatewayInterface $gateway): GatewayFactoryInterface
+    {
+        return new class($gateway) implements GatewayFactoryInterface {
+            private $gateway;
+
+            public function __construct(GatewayInterface $gateway)
+            {
+                $this->gateway = $gateway;
+            }
+
+            public function build(string $type, $parameters): GatewayInterface
+            {
+                return $this->gateway->initialize($parameters);
+            }
+        };
     }
 }

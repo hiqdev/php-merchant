@@ -67,7 +67,7 @@ class PayPalExpressMerchant extends AbstractMerchant implements HostedPaymentPag
     public function completePurchase($data)
     {
         /** @var \Omnipay\PayPal\Message\CompletePurchaseResponse $response */
-        $response = $this->gateway->completePurchase($data)->send();
+        $response = $this->gateway->completePurchase()->send();
 
         return (new CompletePurchaseResponse())
             ->setIsSuccessful($response->isSuccessful())
